@@ -1,0 +1,96 @@
+{
+  "agent_name_ar": "وكيل خدمة السيارات",
+  "agent_name_en": "Automobile Service Agent",
+  "primary_language": "arabic",
+  "pre_conversation_steps": [
+    {
+      "step_id": "get_phone_number",
+      "step_type": "ui_input",
+      "input_method": "popup_form",
+      "required": true
+    },
+    {
+      "step_id": "check_customer_status",
+      "step_type": "automated",
+      "ai_action": "database_lookup",
+      "required": true
+    }
+  ],
+  "conversation_flow": {
+    "intent": "complete_service_booking",
+    "ai_model": "gemini-live",
+    "voice_settings": {
+      "language": "ar-SA",
+      "dialect": "gulf"
+    },
+    "steps": [
+      {
+        "step_id": "greeting_existing",
+        "step_order": 1,
+        "condition": "existing_customer",
+        "prompt_arabic": "مرحباً بعودتك! هل تواجه مشكلة في نفس السيارة أم في سيارة أخرى؟",
+        "prompt_english": "Welcome back! Are you having an issue with the same car or another one?",
+        "description_ar": "الترحيب بالعميل الحالي",
+        "user_interaction": true
+      },
+      {
+        "step_id": "collect_new_vehicle_info",
+        "step_order": 2,
+        "condition": "existing_customer_new_vehicle",
+        "prompt_arabic": "يرجى تزويدي بتفاصيل السيارة الجديدة: الماركة، الموديل، والسنة.",
+        "prompt_english": "Please provide the new car details: make, model, and year.",
+        "description_ar": "جمع تفاصيل السيارة الجديدة",
+        "user_interaction": true,
+        "data_to_collect": ["make", "model", "year"]
+      },
+      {
+        "step_id": "collect_basic_info",
+        "step_order": 1,
+        "condition": "new_customer",
+        "prompt_arabic": "مرحباً! لنبدأ بتسجيل معلوماتك. ما هو اسمك الكامل؟",
+        "prompt_english": "Hello! Let's start by registering your information. What's your full name?",
+        "description_ar": "جمع بيانات العميل الجديد",
+        "user_interaction": true,
+        "data_to_collect": ["name", "email", "address"]
+      },
+      {
+        "step_id": "vehicle_info_new_customer",
+        "step_order": 2,
+        "condition": "new_customer",
+        "prompt_arabic": "ما نوع سيارتك؟ (الماركة، الموديل، والسنة)",
+        "prompt_english": "What is your car type? (make, model, and year)",
+        "description_ar": "جمع تفاصيل السيارة للعميل الجديد",
+        "user_interaction": true,
+        "data_to_collect": ["make", "model", "year"]
+      },
+      {
+        "step_id": "problem_description",
+        "step_order": 3,
+        "prompt_arabic": "ما المشكلة في سيارتك؟ يمكنك وصفها أو تحميل صورة للجزء المتضرر.",
+        "prompt_english": "What's the issue with your car? You can describe it or upload an image of the damaged part.",
+        "description_ar": "جمع تفاصيل العطل والصور",
+        "user_interaction": true,
+        "ai_action": "request_image_upload"
+      },
+      {
+        "step_id": "image_analysis",
+        "step_order": 4,
+        "prompt_arabic": "جاري تحليل الصورة باستخدام الذكاء الاصطناعي...",
+        "prompt_english": "Analyzing the image using AI...",
+        "description_ar": "تحليل الصورة لتقدير الضرر",
+        "user_interaction": false,
+        "ai_action": "gemini_2_5_flash_image_analysis"
+      },
+      {
+        "step_id": "cost_estimation",
+        "step_order": 5,
+        "prompt_arabic": "بناءً على التحليل، نوصي بخدمة {serviceType}، والتكلفة التقديرية هي {cost} ريال. هل ترغب في المتابعة بالحجز؟",
+        "prompt_english": "Based on analysis, we recommend {serviceType} with an estimated cost of {cost} SAR. Would you like to book?",
+        "description_ar": "تقدير تكلفة الإصلاح والخدمة المطلوبة",
+        "user_interaction": true,
+        "ai_action": "generate_service_estimate",
+        "data_to_collect": ["serviceType", "cost"]
+      }
+    ]
+  }
+}

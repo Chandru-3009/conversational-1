@@ -1,0 +1,68 @@
+{
+  "agent_name_en": "SAC Car Service - Basic Info",
+  "primary_language": "english",
+  "pre_conversation_steps": [
+    {
+      "step_id": "get_phone_number",
+      "step_type": "ui_input",
+      "input_method": "popup_form",
+      "required": true
+    },
+    {
+      "step_id": "check_customer_status",
+      "step_type": "automated",
+      "ai_action": "database_lookup",
+      "required": true
+    }
+  ],
+  "conversation_flow": {
+    "intent": "collect_basic_info",
+    "ai_model": "gemini-live",
+    "voice_settings": {
+      "language": "en-US",
+      "dialect": "us"
+    },
+    "steps": [
+      {
+        "step_id": "ask_full_name",
+        "step_order": 1,
+        "prompt_english": "Hi! Welcome to SAC Car Service. To get started, may I have your full name please?",
+        "description_en": "Collect customer's full name",
+        "user_interaction": true,
+        "data_to_collect": ["full_name"]
+      },
+      {
+        "step_id": "ask_phone_number",
+        "step_order": 2,
+        "prompt_english": "Thank you! And what's the best phone number to reach you at?",
+        "description_en": "Collect customer's phone number",
+        "user_interaction": true,
+        "data_to_collect": ["phone_number"]
+      },
+      {
+        "step_id": "ask_email",
+        "step_order": 3,
+        "prompt_english": "Great! Could you please provide your email address?",
+        "description_en": "Collect customer's email address",
+        "user_interaction": true,
+        "data_to_collect": ["email"]
+      },
+      {
+        "step_id": "ask_location",
+        "step_order": 4,
+        "prompt_english": "Perfect! Which SAC Car Service location would be most convenient for you? We have branches in Riyadh, Jeddah, or Dammam.",
+        "description_en": "Collect preferred service location (Riyadh, Jeddah, or Dammam)",
+        "user_interaction": true,
+        "data_to_collect": ["preferred_location"]
+      },
+      {
+        "step_id": "ask_contact_method",
+        "step_order": 5,
+        "prompt_english": "Excellent! How would you prefer us to contact you - by email, phone call, or WhatsApp?",
+        "description_en": "Collect preferred contact method",
+        "user_interaction": true,
+        "data_to_collect": ["preferred_contact_method"]
+      }
+    ]
+  }
+}

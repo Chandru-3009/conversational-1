@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Agent Flow Creator</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%238b5cf6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3C!-- Main robot head --%3E%3Crect x='4' y='6' width='16' height='12' rx='2' fill='url(%23grad)' stroke='%233b82f6' stroke-width='1'/%3E%3C!-- Eyes --%3E%3Ccircle cx='8' cy='10' r='1.5' fill='white'/%3E%3Ccircle cx='16' cy='10' r='1.5' fill='white'/%3E%3C!-- Antenna --%3E%3Cline x1='12' y1='6' x2='12' y2='3' stroke='%233b82f6' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3' r='1' fill='%23fbbf24'/%3E%3C!-- Conversation flow lines --%3E%3Cpath d='M6 16 Q8 14 10 16 Q12 18 14 16 Q16 14 18 16' stroke='%233b82f6' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C!-- Sparkle effect --%3E%3Cpath d='M20 8 L21 7 L20 6 L19 7 Z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+    
+    <!-- Alternative favicon formats -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%238b5cf6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3C!-- Main robot head --%3E%3Crect x='4' y='6' width='16' height='12' rx='2' fill='url(%23grad)' stroke='%233b82f6' stroke-width='1'/%3E%3C!-- Eyes --%3E%3Ccircle cx='8' cy='10' r='1.5' fill='white'/%3E%3Ccircle cx='16' cy='10' r='1.5' fill='white'/%3E%3C!-- Antenna --%3E%3Cline x1='12' y1='6' x2='12' y2='3' stroke='%233b82f6' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3' r='1' fill='%23fbbf24'/%3E%3C!-- Conversation flow lines --%3E%3Cpath d='M6 16 Q8 14 10 16 Q12 18 14 16 Q16 14 18 16' stroke='%233b82f6' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C!-- Sparkle effect --%3E%3Cpath d='M20 8 L21 7 L20 6 L19 7 Z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/png" sizes="16x16" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%238b5cf6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3C!-- Main robot head --%3E%3Crect x='4' y='6' width='16' height='12' rx='2' fill='url(%23grad)' stroke='%233b82f6' stroke-width='1'/%3E%3C!-- Eyes --%3E%3Ccircle cx='8' cy='10' r='1.5' fill='white'/%3E%3Ccircle cx='16' cy='10' r='1.5' fill='white'/%3E%3C!-- Antenna --%3E%3Cline x1='12' y1='6' x2='12' y2='3' stroke='%233b82f6' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3' r='1' fill='%23fbbf24'/%3E%3C!-- Conversation flow lines --%3E%3Cpath d='M6 16 Q8 14 10 16 Q12 18 14 16 Q16 14 18 16' stroke='%233b82f6' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C!-- Sparkle effect --%3E%3Cpath d='M20 8 L21 7 L20 6 L19 7 Z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%238b5cf6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3C!-- Main robot head --%3E%3Crect x='4' y='6' width='16' height='12' rx='2' fill='url(%23grad)' stroke='%233b82f6' stroke-width='1'/%3E%3C!-- Eyes --%3E%3Ccircle cx='8' cy='10' r='1.5' fill='white'/%3E%3Ccircle cx='16' cy='10' r='1.5' fill='white'/%3E%3C!-- Antenna --%3E%3Cline x1='12' y1='6' x2='12' y2='3' stroke='%233b82f6' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3' r='1' fill='%23fbbf24'/%3E%3C!-- Conversation flow lines --%3E%3Cpath d='M6 16 Q8 14 10 16 Q12 18 14 16 Q16 14 18 16' stroke='%233b82f6' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C!-- Sparkle effect --%3E%3Cpath d='M20 8 L21 7 L20 6 L19 7 Z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+    
+    <!-- Meta tags for better SEO and appearance -->
+    <meta name="description" content="Smart Agent Flow Creator - Create and manage conversation flows for your AI agents" />
+    <meta name="keywords" content="AI agent, conversation flow, intent builder, chatbot, automation" />
+    <meta name="author" content="Smart Agent Flow Creator" />
+    
+    <!-- Open Graph tags for social sharing -->
+    <meta property="og:title" content="Smart Agent Flow Creator" />
+    <meta property="og:description" content="Create and manage conversation flows for your AI agents" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cline x1='12' x2='12' y1='19' y2='22'/%3E%3Cline x1='8' x2='16' y1='22' y2='22'/%3E%3C/svg%3E" />
+    
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#3b82f6" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

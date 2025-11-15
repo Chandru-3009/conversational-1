@@ -1,0 +1,93 @@
+{
+  "agent_name_en": "SAC Car Service Assistant",
+  "primary_language": "english",
+  "pre_conversation_steps": [
+    {
+      "step_id": "get_phone_number",
+      "step_type": "ui_input",
+      "input_method": "popup_form",
+      "required": true
+    },
+    {
+      "step_id": "check_customer_status",
+      "step_type": "automated",
+      "ai_action": "database_lookup",
+      "required": true
+    }
+  ],
+  "conversation_flow": {
+    "intent": "complete_car_service_booking",
+    "ai_model": "gemini-live",
+    "voice_settings": {
+      "language": "en-US",
+      "dialect": "us"
+    },
+    "steps": [
+      {
+        "step_id": "greeting",
+        "step_order": 1,
+        "prompt_english": "Hi! Welcome to SAC Car Service — your trusted place for auto body and repair services. I can help you get a repair estimate or book an appointment. What would you like to do today?",
+        "description_en": "Welcome greeting and service introduction",
+        "user_interaction": true
+      },
+      {
+        "step_id": "collect_basic_info",
+        "step_order": 2,
+        "prompt_english": "Great! Let me get some basic information from you. What's your full name, phone number, and email address? Also, which SAC Car Service location would you prefer, and how would you like us to contact you?",
+        "description_en": "Collect customer basic information",
+        "user_interaction": true,
+        "data_to_collect": ["full_name", "phone_number", "email", "preferred_location", "contact_method"]
+      },
+      {
+        "step_id": "collect_vehicle_info",
+        "step_order": 3,
+        "prompt_english": "Now, let me get your vehicle information. What's the make, model, and year of your car? If you have the chassis number handy, that would be helpful too.",
+        "description_en": "Collect vehicle details",
+        "user_interaction": true,
+        "data_to_collect": ["vehicle_brand", "vehicle_model", "vehicle_year", "chassis_number"]
+      },
+      {
+        "step_id": "damage_upload_description",
+        "step_order": 4,
+        "prompt_english": "Perfect! Now, could you please upload photos of the damage or describe what happened to your vehicle? The more details you provide, the more accurate our estimate will be.",
+        "description_en": "Collect damage information and photos",
+        "user_interaction": true,
+        "ai_action": "request_image_upload",
+        "data_to_collect": ["damage_description", "damage_photos"]
+      },
+      {
+        "step_id": "ai_damage_analysis",
+        "step_order": 5,
+        "prompt_english": "Thank you for providing the damage information. I'm now analyzing the photos and description using our AI system to assess the damage and determine the best repair approach. This will just take a moment...",
+        "description_en": "AI analysis of damage using Gemini 2.5 Flash",
+        "user_interaction": false,
+        "ai_action": "gemini_2_5_flash_image_analysis"
+      },
+      {
+        "step_id": "generate_service_estimate",
+        "step_order": 6,
+        "prompt_english": "Based on my analysis of the damage, I recommend {serviceType} service. The estimated cost is {cost} USD. This includes parts, labor, and materials. Would you like me to proceed with scheduling an appointment for this service?",
+        "description_en": "Generate service estimate and cost",
+        "user_interaction": true,
+        "ai_action": "generate_service_estimate",
+        "data_to_collect": ["service_type", "estimated_cost", "parts_included", "labor_included"]
+      },
+      {
+        "step_id": "book_appointment",
+        "step_order": 7,
+        "prompt_english": "Excellent! Let's schedule your appointment. Do you prefer morning or afternoon? What day works best for you? I'll confirm all the details and generate your job card.",
+        "description_en": "Schedule appointment and generate job card",
+        "user_interaction": true,
+        "data_to_collect": ["preferred_time", "preferred_date", "appointment_confirmation", "job_card_number"]
+      },
+      {
+        "step_id": "confirmation_summary",
+        "step_order": 8,
+        "prompt_english": "Perfect! Here's a summary of your appointment: {appointmentSummary}. Your job card number is {jobCardNumber}. We'll send you a confirmation email and text message. Is there anything else I can help you with today?",
+        "description_en": "Final confirmation and job card generation",
+        "user_interaction": true,
+        "data_to_collect": ["confirmation_email_sent", "confirmation_sms_sent", "job_card_details"]
+      }
+    ]
+  }
+}
